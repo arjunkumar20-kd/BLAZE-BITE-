@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLAZE & BITE | Flame-Grilled Burgers, Crispy Chicken & Loaded Fries</title>
+
+  <!-- Google Fonts: Anton (Display) & Plus Jakarta Sans (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F0F12',
+            charcoal: '#18181D',
+            cream: '#FAF7F2',
+            crimson: '#E63946',
+            crimsonDark: '#C1121F',
+            cheddar: '#FFB703',
+            cheddarLight: '#FFD166',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            glow: '0 0 35px rgba(230, 57, 70, 0.35)',
+            goldGlow: '0 0 30px rgba(255, 183, 3, 0.3)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
+
+  <style>
+    /* Base & Custom Utilities */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0F0F12;
+      color: #FAF7F2;
+      overflow-x: hidden;
+    }
+
+    /* Lenis Recommended CSS */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    /* Infinite Marquee Animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Subtle radial heat glow */
+    .hero-radial {
+      background: radial-gradient(circle at 72% 48%, rgba(230, 57, 70, 0.24) 0%, rgba(255, 183, 3, 0.1) 35%, rgba(15, 15, 18, 0) 70%);
+    }
+
+    /* Custom Scrollbar for Cart & Page */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F0F12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2C35;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E63946;
+    }
+
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- ==================== 1. STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson to-cheddar flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
+            <!-- Flame Burger Inline SVG Icon -->
+            <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.5 2C13.5 2 15.5 5 14 7.5C12.5 10 10.5 8.5 10.5 6.5C8 8.5 7 11.5 8.5 14C6 14 4 15.5 4 17.5C4 19.43 7.58 21 12 21C16.42 21 20 19.43 20 17.5C20 15.5 18 14 15.5 14C17.5 11 16.5 5.5 13.5 2ZM12 18.5C9.24 18.5 7 17.83 7 17C7 16.17 9.24 15.5 12 15.5C14.76 15.5 17 16.17 17 17C17 17.83 14.76 18.5 12 18.5Z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-2xl sm:text-3xl tracking-wider text-white leading-none">
+              BLAZE <span class="text-cheddar">&amp;</span> BITE
+            </span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-crimson">Flame &amp; Crunch Co.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-300">
+          <a href="#menu" class="hover:text-cheddar transition-colors py-2">Menu</a>
+          <a href="#combo-builder" class="hover:text-cheddar transition-colors py-2">Build a Combo</a>
+          <a href="#deals" class="hover:text-cheddar transition-colors py-2 flex items-center gap-1.5">
+            Hot Deals
+            <span class="w-2 h-2 rounded-full bg-crimson animate-ping"></span>
+          </a>
+          <a href="#about" class="hover:text-cheddar transition-colors py-2">About</a>
+          <a href="#locations" class="hover:text-cheddar transition-colors py-2">Locations</a>
+        </nav>
+
+        <!-- Actions: Cart Button, Order Now CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <!-- Cart Trigger -->
+          <button
+            id="open-cart-btn"
+            aria-label="Open shopping cart"
+            class="relative p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all active:scale-95 flex items-center gap-2"
+          >
+            <svg class="w-5 h-5 text-cheddar" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline text-sm font-bold">Cart</span>
+            <span
+              id="cart-badge"
+              class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-crimson text-white text-xs font-extrabold flex items-center justify-center shadow-md"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Primary Order Now CTA -->
+          <a
+            href="#menu"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-crimson hover:bg-crimsonDark text-white font-bold text-sm shadow-glow transition-all active:scale-95"
+          >
+            <span>Order Now</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            class="md:hidden p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all"
+          >
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/5">Menu</a>
+      <a href="#combo-builder" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/5">Build a Combo</a>
+      <a href="#deals" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-cheddar hover:bg-white/5">Hot Deals 🔥</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/5">About Us</a>
+      <a href="#locations" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/5">Locations</a>
+      <div class="pt-2">
+        <a href="#menu" class="mobile-nav-link block w-full text-center py-3.5 rounded-xl bg-crimson text-white font-extrabold shadow-glow">
+          Start Your Order
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. DYNAMIC HERO SECTION ==================== -->
+    <section id="hero" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-obsidian hero-radial">
+      <!-- Decorative Background Grid -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <!-- Floating Promo Pill -->
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-cheddar/30 backdrop-blur-md">
+              <span class="px-2 py-0.5 rounded-full bg-cheddar text-obsidian text-xs font-extrabold uppercase tracking-wider">HOT</span>
+              <span class="text-xs sm:text-sm font-bold text-cream tracking-wide">
+                20% OFF FIRST ORDER • CODE: <button onclick="copyPromoCode('BLAZE20')" class="text-cheddar underline decoration-dotted hover:text-white transition-colors font-extrabold">BLAZE20</button>
+              </span>
+            </div>
+
+            <!-- Kinetic Headline -->
+            <h1 class="hero-stagger font-display text-6xl sm:text-7xl lg:text-[5.5rem] uppercase leading-[0.94] tracking-tight text-white">
+              FLAME-GRILLED.<br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-orange-500 to-cheddar">
+                CRAVING-CRUSHED.
+              </span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="hero-stagger text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+              Smashed 100% Angus double patties seared on cast iron, triple-crunch Nashville fried chicken, and molten cheddar-loaded fries—served piping hot in under 15 minutes.
+            </p>
+
+            <!-- Hero CTA Buttons -->
+            <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a
+                href="#menu"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-crimson hover:bg-crimsonDark text-white font-extrabold text-base shadow-glow transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5"
+              >
+                <span>Explore Full Menu</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a
+                href="#deals"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-extrabold text-base transition-all flex items-center justify-center gap-2"
+              >
+                <span class="text-cheddar">⚡</span>
+                <span>View Hot Deals</span>
+              </a>
+            </div>
+
+            <!-- Quick Trust Metrics -->
+            <div class="hero-stagger pt-4 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 border-t border-white/10">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl text-cheddar">12 MIN</p>
+                <p class="text-xs text-gray-400 font-semibold">Avg. Kitchen Prep</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl text-white">4.9 ★</p>
+                <p class="text-xs text-gray-400 font-semibold">14,000+ Cravings Met</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl text-crimson">3 AM</p>
+                <p class="text-xs text-gray-400 font-semibold">Late Night Delivery</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Centerpiece -->
+          <div class="lg:col-span-5 relative flex items-center justify-center">
+            <!-- Rotating Circular Stamp -->
+            <div class="absolute -top-6 -left-2 sm:left-4 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-cheddar text-obsidian flex flex-col items-center justify-center text-center p-2 shadow-goldGlow rotate-[-12deg] border-4 border-obsidian">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest">Signature</span>
+              <span class="font-display text-2xl sm:text-3xl leading-none">$11.99</span>
+              <span class="text-[10px] font-bold">Double Blaze</span>
+            </div>
+
+            <!-- Hero Floating Image Container -->
+            <div id="hero-visual" class="relative w-full max-w-md lg:max-w-full">
+              <div class="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-crimson/40 via-cheddar/20 to-transparent blur-2xl"></div>
+              <div class="relative rounded-[2.25rem] overflow-hidden border-2 border-white/15 shadow-2xl bg-charcoal aspect-[4/4]">
+                <img
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85"
+                  alt="Double Blaze Smash Burger with Melted Cheddar and Crispy Bacon"
+                  onerror="this.src='https://placehold.co/800x800/18181D/FFB703?text=DOUBLE+BLAZE+BURGER'"
+                  class="w-full h-full object-cover object-center scale-105 hover:scale-110 transition-transform duration-700"
+                />
+                <!-- Floating Bottom Overlay Card -->
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-obsidian/85 backdrop-blur-md border border-white/15 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md bg-crimson text-white text-[10px] font-extrabold uppercase">#1 Bestseller</span>
+                      <span class="text-xs text-cheddar font-bold">840 kcal</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base sm:text-lg mt-0.5">The Inferno Double Smash</h3>
+                  </div>
+                  <button
+                    onclick="addToCartById(1)"
+                    class="px-4 py-2.5 rounded-xl bg-cheddar hover:bg-cheddarLight text-obsidian font-extrabold text-xs sm:text-sm transition-all active:scale-95 shrink-0"
+                  >
+                    + Add $11.99
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE TICKER STRIP ==================== -->
+    <div class="bg-crimson py-3.5 overflow-hidden border-y border-white/15 select-none">
+      <div class="animate-marquee flex items-center gap-8 text-white font-display text-xl sm:text-2xl tracking-wider uppercase">
+        <span>🔥 100% FRESH ANGUS BEEF</span>
+        <span class="text-cheddar">•</span>
+        <span>🍗 CRISPY HAND-BREADED CHICKEN</span>
+        <span class="text-cheddar">•</span>
+        <span>🍟 MOLTEN CHEDDAR LOADED FRIES</span>
+        <span class="text-cheddar">•</span>
+        <span>🌙 LATE NIGHT DELIVERY TIL 3 AM</span>
+        <span class="text-cheddar">•</span>
+        <span>🥤 THICK HAND-SPUN SHAKES</span>
+        <span class="text-cheddar">•</span>
+        <!-- Duplicate for seamless loop -->
+        <span>🔥 100% FRESH ANGUS BEEF</span>
+        <span class="text-cheddar">•</span>
+        <span>🍗 CRISPY HAND-BREADED CHICKEN</span>
+        <span class="text-cheddar">•</span>
+        <span>🍟 MOLTEN CHEDDAR LOADED FRIES</span>
+        <span class="text-cheddar">•</span>
+        <span>🌙 LATE NIGHT DELIVERY TIL 3 AM</span>
+        <span class="text-cheddar">•</span>
+        <span>🥤 THICK HAND-SPUN SHAKES</span>
+        <span class="text-cheddar">•</span>
+      </div>
+    </div>
+
+    <!-- ==================== 3. INTERACTIVE MENU SECTION ==================== -->
+    <section id="menu" class="py-20 lg:py-28 bg-cream text-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-crimson/10 text-crimson font-extrabold text-xs uppercase tracking-widest mb-3">
+              Fresh Off The Griddle
+            </span>
+            <h2 class="font-display text-5xl sm:text-6xl uppercase tracking-tight text-obsidian leading-none">
+              CRAVE-WORTHY <span class="text-crimson">MENU</span>
+            </h2>
+          </div>
+
+          <!-- Live Search Bar -->
+          <div class="relative w-full md:w-80">
+            <input
+              id="menu-search"
+              type="text"
+              placeholder="Search burgers, spicy, fries..."
+              class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-black/10 text-obsidian placeholder-gray-400 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-crimson shadow-sm"
+            />
+            <svg class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
+          <button data-category="All" class="category-btn active px-5 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all bg-obsidian text-white shadow-md">
+            All Items
+          </button>
+          <button data-category="Burgers" class="category-btn px-5 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all bg-white text-obsidian hover:bg-black/5 border border-black/10">
+            🍔 Burgers
+          </button>
+          <button data-category="Crispy Chicken" class="category-btn px-5 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all bg-white text-obsidian hover:bg-black/5 border border-black/10">
+            🍗 Crispy Chicken
+          </button>
+          <button data-category="Loaded Fries" class="category-btn px-5 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all bg-white text-obsidian hover:bg-black/5 border border-black/10">
+            🍟 Loaded Fries
+          </button>
+          <button data-category="Combos" class="category-btn px-5 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all bg-white text-obsidian hover:bg-black/5 border border-black/10">
+            🔥 Box Combos
+          </button>
+          <button data-category="Shakes & Drinks" class="category-btn px-5 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all bg-white text-obsidian hover:bg-black/5 border border-black/10">
+            🥤 Shakes &amp; Drinks
+          </button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Menu cards are dynamically injected via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="menu-empty" class="hidden text-center py-16 bg-white rounded-3xl border border-black/5">
+          <p class="font-display text-3xl text-obsidian mb-2">NO ITEMS MATCH YOUR CRAVING</p>
+          <p class="text-gray-500 text-sm mb-5">Try searching for "Smash", "Nashville", "Fries", or reset filters.</p>
+          <button onclick="resetMenuFilters()" class="px-6 py-3 rounded-xl bg-crimson text-white font-bold text-sm">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. "BUILD YOUR COMBO" INTERACTIVE CUSTOMIZER ==================== -->
+    <section id="combo-builder" class="py-20 lg:py-28 bg-obsidian text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-cheddar/15 text-cheddar font-extrabold text-xs uppercase tracking-widest mb-3">
+            Save 18% Automatically
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl uppercase tracking-tight">
+            BUILD YOUR <span class="text-cheddar">ULTIMATE COMBO</span>
+          </h2>
+          <p class="text-gray-400 mt-3 text-sm sm:text-base">
+            Pick 1 heavyweight main, 1 crispy side, and 1 ice-cold drink. We’ll slash the bundle price automatically.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Step Selectors (Left 8 Cols) -->
+          <div class="lg:col-span-8 space-y-8">
+            <!-- Step 1: Main -->
+            <div class="bg-charcoal p-6 sm:p-7 rounded-3xl border border-white/10">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-2xl tracking-wide flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-crimson text-white font-sans text-sm font-extrabold flex items-center justify-center">1</span>
+                  CHOOSE YOUR MAIN
+                </h3>
+                <span class="text-xs font-bold text-cheddar uppercase">Required</span>
+              </div>
+              <div id="combo-mains" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Step 2: Side -->
+            <div class="bg-charcoal p-6 sm:p-7 rounded-3xl border border-white/10">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-2xl tracking-wide flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-crimson text-white font-sans text-sm font-extrabold flex items-center justify-center">2</span>
+                  CHOOSE YOUR SIDE
+                </h3>
+                <span class="text-xs font-bold text-cheddar uppercase">Required</span>
+              </div>
+              <div id="combo-sides" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Step 3: Drink -->
+            <div class="bg-charcoal p-6 sm:p-7 rounded-3xl border border-white/10">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-2xl tracking-wide flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-crimson text-white font-sans text-sm font-extrabold flex items-center justify-center">3</span>
+                  CHOOSE YOUR DRINK
+                </h3>
+                <span class="text-xs font-bold text-cheddar uppercase">Required</span>
+              </div>
+              <div id="combo-drinks" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- Live Combo Summary Receipt Card (Right 4 Cols) -->
+          <div class="lg:col-span-4 lg:sticky lg:top-28">
+            <div class="bg-gradient-to-b from-charcoal to-[#131317] p-7 rounded-3xl border-2 border-cheddar/40 shadow-goldGlow">
+              <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <span class="font-display text-2xl tracking-wide text-white">YOUR CUSTOM BOX</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-extrabold">18% OFF</span>
+              </div>
+
+              <div class="py-5 space-y-4 text-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs text-gray-400 uppercase font-bold">Main</p>
+                    <p id="summary-main-name" class="font-bold text-white text-base">Double Blaze Smash</p>
+                  </div>
+                  <span id="summary-main-price" class="font-semibold text-gray-300">$11.99</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs text-gray-400 uppercase font-bold">Side</p>
+                    <p id="summary-side-name" class="font-bold text-white text-base">Peri-Peri Crinkle Fries</p>
+                  </div>
+                  <span id="summary-side-price" class="font-semibold text-gray-300">$4.49</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs text-gray-400 uppercase font-bold">Drink</p>
+                    <p id="summary-drink-name" class="font-bold text-white text-base">Oreo Crumble Shake</p>
+                  </div>
+                  <span id="summary-drink-price" class="font-semibold text-gray-300">$5.49</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 space-y-2">
+                <div class="flex justify-between text-xs text-gray-400">
+                  <span>Individual Value</span>
+                  <span id="combo-original-total" class="line-through">$21.97</span>
+                </div>
+                <div class="flex justify-between text-xs text-emerald-400 font-bold">
+                  <span>Bundle Savings (18%)</span>
+                  <span id="combo-savings">-$3.95</span>
+                </div>
+                <div class="flex items-baseline justify-between pt-2">
+                  <span class="font-bold text-white">Combo Price</span>
+                  <span id="combo-final-price" class="font-display text-4xl text-cheddar">$18.02</span>
+                </div>
+              </div>
+
+              <button
+                id="add-custom-combo-btn"
+                class="mt-6 w-full py-4 px-6 rounded-2xl bg-crimson hover:bg-crimsonDark text-white font-extrabold text-base shadow-glow transition-all active:scale-95 flex items-center justify-center gap-2"
+              >
+                <span>Add Custom Combo to Cart</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LIMITED-TIME HOT DEALS & COUNTDOWN BANNER ==================== -->
+    <section id="deals" class="py-20 bg-cream text-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Split Countdown Banner -->
+        <div class="deal-reveal rounded-[2.5rem] overflow-hidden bg-obsidian text-white shadow-2xl border border-black/10 grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Deal Content -->
+          <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/40 text-crimson text-xs font-extrabold uppercase tracking-wider w-fit mb-5">
+              <span class="w-2 h-2 rounded-full bg-crimson animate-ping"></span>
+              Limited-Time Flash Drop
+            </div>
+
+            <h2 class="font-display text-5xl sm:text-6xl uppercase leading-[0.95] mb-4">
+              MIDNIGHT FEAST <span class="text-cheddar">MEGA BOX</span>
+            </h2>
+            <p class="text-gray-300 text-base sm:text-lg mb-7 max-w-xl">
+              2 Double Smash Burgers + 6pc Nashville Hot Tenders + Large Cheesy Bacon Fries + 2 Drinks. Built for late-night legends.
+            </p>
+
+            <!-- Live Countdown Timer -->
+            <div class="mb-8">
+              <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2.5">Offer Ends In:</p>
+              <div class="flex items-center gap-3 sm:gap-4">
+                <div class="bg-charcoal border border-white/10 rounded-2xl px-4 py-3 text-center min-w-[74px]">
+                  <span id="timer-hours" class="font-display text-3xl sm:text-4xl text-cheddar block leading-none">04</span>
+                  <span class="text-[10px] font-bold uppercase text-gray-400">Hours</span>
+                </div>
+                <span class="font-display text-3xl text-crimson">:</span>
+                <div class="bg-charcoal border border-white/10 rounded-2xl px-4 py-3 text-center min-w-[74px]">
+                  <span id="timer-mins" class="font-display text-3xl sm:text-4xl text-cheddar block leading-none">38</span>
+                  <span class="text-[10px] font-bold uppercase text-gray-400">Mins</span>
+                </div>
+                <span class="font-display text-3xl text-crimson">:</span>
+                <div class="bg-charcoal border border-white/10 rounded-2xl px-4 py-3 text-center min-w-[74px]">
+                  <span id="timer-secs" class="font-display text-3xl sm:text-4xl text-white block leading-none">52</span>
+                  <span class="text-[10px] font-bold uppercase text-gray-400">Secs</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action & Copy Promo Code -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button
+                onclick="addDealBundleToCart()"
+                class="px-7 py-4 rounded-2xl bg-crimson hover:bg-crimsonDark text-white font-extrabold text-sm sm:text-base shadow-glow transition-all active:scale-95"
+              >
+                Grab Feast Box — $24.99 <span class="line-through text-white/60 text-xs ml-1">$34.50</span>
+              </button>
+
+              <button
+                onclick="copyPromoCode('BLAZE20')"
+                class="px-5 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-dashed border-cheddar/60 text-cheddar font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+              >
+                <span>Code: <strong>BLAZE20</strong></span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Deal Image -->
+          <div class="lg:col-span-5 relative min-h-[300px] lg:min-h-full">
+            <img
+              src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=85"
+              alt="Midnight Feast Burger and Fries Platter"
+              onerror="this.src='https://placehold.co/800x800/18181D/E63946?text=MIDNIGHT+FEAST+BOX'"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute top-5 right-5 bg-cheddar text-obsidian font-display text-2xl px-4 py-2 rounded-2xl shadow-lg rotate-3">
+              SAVE $9.50!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT & QUALITY PILLARS + CUSTOMER REVIEWS ==================== -->
+    <section id="about" class="py-20 bg-obsidian text-white border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Brand Story Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          <div class="bg-charcoal p-7 rounded-3xl border border-white/10">
+            <div class="w-12 h-12 rounded-2xl bg-crimson/20 text-crimson flex items-center justify-center text-2xl mb-4">🔥</div>
+            <h3 class="font-display text-2xl tracking-wide mb-2">450°F SMASH SEAR</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              We never use frozen pucks. Every patty is hand-balled fresh daily and smashed onto seasoned steel for lacy, crispy caramelized edges.
+            </p>
+          </div>
+          <div class="bg-charcoal p-7 rounded-3xl border border-white/10">
+            <div class="w-12 h-12 rounded-2xl bg-cheddar/20 text-cheddar flex items-center justify-center text-2xl mb-4">🌶️</div>
+            <h3 class="font-display text-2xl tracking-wide mb-2">24-HR BUTTERMILK BRINE</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Our crispy chicken tenders soak for a full 24 hours in spiced buttermilk before hitting our secret 11-spice crunch dredge.
+            </p>
+          </div>
+          <div class="bg-charcoal p-7 rounded-3xl border border-white/10">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-4">⚡</div>
+            <h3 class="font-display text-2xl tracking-wide mb-2">VENTED CRISP PACKAGING</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Soggy fries are a crime. Our custom steam-vented thermal boxes keep your fries crunchy and burgers molten hot to your doorstep.
+            </p>
+          </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="text-center mb-12">
+          <span class="text-cheddar font-extrabold text-xs uppercase tracking-widest">Wall of Cravings</span>
+          <h2 class="font-display text-4xl sm:text-5xl uppercase mt-2">LOVED BY <span class="text-crimson">LOCAL FOODIES</span></h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-charcoal/80 p-6 rounded-3xl border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex text-cheddar text-sm mb-3">★★★★★</div>
+              <p class="text-gray-200 text-sm leading-relaxed italic">
+                "The Inferno Double Smash has the best crispy beef lace I’ve ever had. Paired with the Peri-Peri Loaded Fries at 1 AM—unbeatable."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+              <div class="w-10 h-10 rounded-full bg-crimson flex items-center justify-center font-bold text-sm">MR</div>
+              <div>
+                <p class="font-bold text-sm text-white">Marcus Reynolds</p>
+                <p class="text-xs text-gray-400">Verified Late-Night Regular</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-charcoal/80 p-6 rounded-3xl border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex text-cheddar text-sm mb-3">★★★★★</div>
+              <p class="text-gray-200 text-sm leading-relaxed italic">
+                "Nashville Hot Zinger actually brings real heat without losing crunch! And the Oreo Crumble Shake puts out the fire perfectly."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+              <div class="w-10 h-10 rounded-full bg-cheddar text-obsidian flex items-center justify-center font-bold text-sm">AP</div>
+              <div>
+                <p class="font-bold text-sm text-white">Ananya Patel</p>
+                <p class="text-xs text-gray-400">University Hub Foodie</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-charcoal/80 p-6 rounded-3xl border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex text-cheddar text-sm mb-3">★★★★★</div>
+              <p class="text-gray-200 text-sm leading-relaxed italic">
+                "Used the Build Your Combo tool for our studio lunch order. Arrived in 18 minutes piping hot, zero soggy fries. 10/10!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+              <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-sm">DK</div>
+              <div>
+                <p class="font-bold text-sm text-white">Devon Brooks</p>
+                <p class="text-xs text-gray-400">Downtown District</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. STORE LOCATIONS & FOOTER ==================== -->
+    <section id="locations" class="py-20 bg-cream text-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-obsidian/10 text-obsidian font-extrabold text-xs uppercase tracking-widest mb-3">
+              Find Your Nearest Grill
+            </span>
+            <h2 class="font-display text-5xl sm:text-6xl uppercase leading-none">
+              BLAZE &amp; BITE <span class="text-crimson">LOCATIONS</span>
+            </h2>
+          </div>
+          <p class="text-gray-600 text-sm font-semibold mt-3 md:mt-0">
+            Dine-in, Express Pickup &amp; Late-Night Drive-Thru Available
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Branch 1 -->
+          <div class="bg-white p-7 rounded-3xl border border-black/10 shadow-sm hover:shadow-xl transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">OPEN NOW</span>
+              <span class="text-xs font-bold text-gray-400">FLAGSHIP</span>
+            </div>
+            <h3 class="font-display text-2xl text-obsidian mb-1">DOWNTOWN FLAME HOUSE</h3>
+            <p class="text-sm text-gray-600 mb-4">412 Mercer Boulevard, Metro Core</p>
+            <div class="space-y-1.5 text-xs font-semibold text-gray-700 border-t border-black/5 pt-4">
+              <p>🕒 Mon–Thu: 11:00 AM – 1:00 AM</p>
+              <p>🔥 Fri–Sun: 11:00 AM – 3:00 AM</p>
+              <p>📞 (555) 234-8890</p>
+            </div>
+          </div>
+
+          <!-- Branch 2 -->
+          <div class="bg-white p-7 rounded-3xl border border-black/10 shadow-sm hover:shadow-xl transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">OPEN NOW</span>
+              <span class="text-xs font-bold text-crimson">CAMPUS FAVORITE</span>
+            </div>
+            <h3 class="font-display text-2xl text-obsidian mb-1">UNIVERSITY HUB GRILL</h3>
+            <p class="text-sm text-gray-600 mb-4">89 College Ave, West Campus Plaza</p>
+            <div class="space-y-1.5 text-xs font-semibold text-gray-700 border-t border-black/5 pt-4">
+              <p>🕒 Daily: 10:30 AM – 3:00 AM</p>
+              <p>⚡ 10-Min Student Express Counter</p>
+              <p>📞 (555) 234-8891</p>
+            </div>
+          </div>
+
+          <!-- Branch 3 -->
+          <div class="bg-white p-7 rounded-3xl border border-black/10 shadow-sm hover:shadow-xl transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">24/7 DRIVE-THRU</span>
+              <span class="text-xs font-bold text-gray-400">EXPRESS</span>
+            </div>
+            <h3 class="font-display text-2xl text-obsidian mb-1">NIGHT OWL DRIVE-THRU</h3>
+            <p class="text-sm text-gray-600 mb-4">1905 Westside Highway, Exit 14</p>
+            <div class="space-y-1.5 text-xs font-semibold text-gray-700 border-t border-black/5 pt-4">
+              <p>🕒 Drive-Thru: Open 24 Hours</p>
+              <p>🚗 Dual-Lane Speed Pickup</p>
+              <p>📞 (555) 234-8892</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-obsidian text-gray-400 border-t border-white/10 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-display text-3xl tracking-wider text-white">
+            BLAZE <span class="text-cheddar">&amp;</span> BITE
+          </span>
+          <p class="text-sm text-gray-400 mt-2 max-w-sm">
+            Crafted for bold appetites. 100% fresh smashed beef, crispy Nashville chicken, and loaded fries since 2019.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-sm font-semibold text-gray-300">
+          <a href="#menu" class="hover:text-cheddar transition-colors">Full Menu</a>
+          <a href="#combo-builder" class="hover:text-cheddar transition-colors">Combo Builder</a>
+          <a href="#deals" class="hover:text-cheddar transition-colors">Midnight Deals</a>
+          <a href="#locations" class="hover:text-cheddar transition-colors">Locations</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <p>© 2026 BLAZE &amp; BITE Fast Food Co. All rights reserved.</p>
+        <p class="text-gray-500">Use code <span class="text-cheddar font-bold">BLAZE20</span> at checkout for 20% off.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Cart"
+    data-lenis-prevent
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal text-white shadow-2xl border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="p-6 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display text-2xl tracking-wide">YOUR ORDER</span>
+        <span id="drawer-count-pill" class="px-2.5 py-0.5 rounded-full bg-crimson text-white text-xs font-extrabold">0 items</span>
+      </div>
+      <button id="close-cart-btn" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items Scrollable Area -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Drawer Footer: Promo Code + Totals + Checkout -->
+    <div id="cart-footer" class="p-6 bg-obsidian border-t border-white/10 space-y-4">
+      <!-- Promo Code Input -->
+      <div>
+        <div class="flex gap-2">
+          <input
+            id="promo-input"
+            type="text"
+            placeholder="Promo code (try BLAZE20)"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-gray-500 uppercase font-bold focus:outline-none focus:border-cheddar"
+          />
+          <button
+            id="apply-promo-btn"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-cheddar hover:text-obsidian text-white font-bold text-xs uppercase tracking-wider transition-colors"
+          >
+            Apply
+          </button>
+        </div>
+        <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="space-y-1.5 text-sm border-t border-white/10 pt-3">
+        <div class="flex justify-between text-gray-400">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div id="discount-row" class="hidden flex justify-between text-emerald-400 font-bold">
+          <span>Promo Discount (20%)</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+        <div class="flex justify-between text-gray-400">
+          <span>Estimated Tax (8%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+          <span class="font-bold text-base text-white">Total</span>
+          <span id="cart-total" class="font-display text-3xl text-cheddar">$0.00</span>
+        </div>
+      </div>
+
+      <button
+        id="checkout-btn"
+        disabled
+        class="w-full py-4 rounded-2xl bg-crimson hover:bg-crimsonDark disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-glow transition-all active:scale-95"
+      >
+        Place Order Now
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== CHECKOUT CONFIRMATION MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-charcoal border border-white/15 rounded-[2rem] max-w-md w-full p-8 text-center relative shadow-2xl transform scale-95 transition-transform duration-300" id="checkout-modal-card">
+      <div class="w-20 h-20 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-5 border-2 border-emerald-500/40">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <span class="px-3 py-1 rounded-full bg-cheddar/20 text-cheddar text-xs font-extrabold uppercase tracking-wider">
+        Kitchen Firing Up!
+      </span>
+      <h3 class="font-display text-4xl text-white uppercase mt-3 mb-2">ORDER CONFIRMED</h3>
+      <p class="text-gray-300 text-sm mb-6">
+        Your flame-grilled feast is on the grill. Estimated delivery/pickup in <strong class="text-white">14 minutes</strong>.
+      </p>
+
+      <div class="bg-obsidian rounded-2xl p-4 border border-white/10 mb-6 text-left space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-gray-400">Order Tracking ID:</span>
+          <span id="order-tracking-id" class="font-extrabold text-cheddar">#BB-84920</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">Total Paid:</span>
+          <span id="order-paid-amount" class="font-extrabold text-white">$0.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">Status:</span>
+          <span class="text-emerald-400 font-bold">● Searing on the Grill</span>
+        </div>
+      </div>
+
+      <button
+        onclick="closeCheckoutModal()"
+        class="w-full py-3.5 rounded-2xl bg-crimson hover:bg-crimsonDark text-white font-extrabold text-sm transition-all"
+      >
+        Awesome, Back to Blaze &amp; Bite
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3.5 rounded-2xl bg-obsidian text-white border border-cheddar/40 shadow-2xl flex items-center gap-3 text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 translate-y-4"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-cheddar"></span>
+    <span id="toast-message">Added to cart!</span>
+  </div>
+
+  <!-- ==================== CDN SCRIPTS: LENIS, GSAP & SCROLLTRIGGER ==================== -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    /* ==========================================================================
+       1. DATA: MENU ITEMS & COMBO OPTIONS
+       ========================================================================== */
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: "The Inferno Double Smash",
+        category: "Burgers",
+        price: 11.99,
+        calories: "840 kcal",
+        prepTime: "10 min",
+        badge: "Bestseller",
+        badgeColor: "bg-crimson text-white",
+        desc: "Two smashed Angus patties, aged cheddar, smoky bacon jam, pickled jalapeños & Blaze secret sauce on toasted brioche.",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        name: "Nashville Hot Zinger Burger",
+        category: "Crispy Chicken",
+        price: 10.49,
+        calories: "760 kcal",
+        prepTime: "12 min",
+        badge: "Spicy 🌶️",
+        badgeColor: "bg-orange-500 text-white",
+        desc: "24-hour buttermilk fried chicken thigh dipped in cayenne chili oil, house dill pickles, and creamy comeback slaw.",
+        image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        name: "Molten Cheddar & Bacon Fries",
+        category: "Loaded Fries",
+        price: 6.99,
+        calories: "620 kcal",
+        prepTime: "8 min",
+        badge: "Fan Favorite",
+        badgeColor: "bg-cheddar text-obsidian",
+        desc: "Skin-on crinkle fries drenched in warm aged cheddar queso, smoked beef bacon bits, scallions, and ranch drizzle.",
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        name: "Smokehouse BBQ Onion Stack",
+        category: "Burgers",
+        price: 12.49,
+        calories: "910 kcal",
+        prepTime: "11 min",
+        badge: "New",
+        badgeColor: "bg-emerald-600 text-white",
+        desc: "Flame-grilled beef patty, crispy beer-battered onion rings, smoked gouda, and hickory bourbon BBQ glaze.",
+        image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        name: "Honey Butter Crispy Tenders (5pc)",
+        category: "Crispy Chicken",
+        price: 9.99,
+        calories: "680 kcal",
+        prepTime: "10 min",
+        badge: "Bestseller",
+        badgeColor: "bg-crimson text-white",
+        desc: "Hand-breaded jumbo chicken tenders glazed with whipped hot honey butter and served with smoky garlic aioli.",
+        image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        name: "Peri-Peri Volcano Fries",
+        category: "Loaded Fries",
+        price: 5.99,
+        calories: "510 kcal",
+        prepTime: "7 min",
+        badge: "Spicy 🌶️",
+        badgeColor: "bg-orange-500 text-white",
+        desc: "Golden fries tossed in fiery African bird's eye chili dust, topped with chipotle crema and fresh cilantro.",
+        image: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 7,
+        name: "The Blaze Boss Box Combo",
+        category: "Combos",
+        price: 16.99,
+        calories: "1290 kcal",
+        prepTime: "14 min",
+        badge: "Best Value",
+        badgeColor: "bg-cheddar text-obsidian",
+        desc: "1 Double Smash Burger, 3pc Crispy Tenders, Regular Peri-Peri Fries, and a chilled fountain drink of your choice.",
+        image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 8,
+        name: "Belgian Oreo Crumble Shake",
+        category: "Shakes & Drinks",
+        price: 5.49,
+        calories: "590 kcal",
+        prepTime: "5 min",
+        badge: "Hand-Spun",
+        badgeColor: "bg-purple-600 text-white",
+        desc: "Thick Madagascar vanilla bean ice cream spun with crushed dark chocolate Oreos and whipped cream.",
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 9,
+        name: "Salted Caramel Pretzel Shake",
+        category: "Shakes & Drinks",
+        price: 5.79,
+        calories: "630 kcal",
+        prepTime: "5 min",
+        badge: "Sweet & Salty",
+        badgeColor: "bg-amber-600 text-white",
+        desc: "Rich butterscotch caramel swirl blended with toasted pretzel crunch and sea salt flakes.",
+        image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const COMBO_OPTIONS = {
+      mains: [
+        { id: 'm1', name: 'Double Blaze Smash', price: 11.99, tag: 'Beef • Classic' },
+        { id: 'm2', name: 'Spicy Nashville Zinger', price: 10.49, tag: 'Chicken • Hot' },
+        { id: 'm3', name: 'Double BBQ Stack', price: 12.49, tag: 'Beef • Smoky' }
+      ],
+      sides: [
+        { id: 's1', name: 'Peri-Peri Crinkle Fries', price: 4.49, tag: 'Crispy • Spiced' },
+        { id: 's2', name: 'Beer-Battered Onion Rings', price: 4.99, tag: 'Golden Crunch' },
+        { id: 's3', name: 'Jalapeño Cheddar Bites', price: 5.29, tag: 'Molten Cheese' }
+      ],
+      drinks: [
+        { id: 'd1', name: 'Oreo Crumble Shake', price: 5.49, tag: 'Thick Shake' },
+        { id: 'd2', name: 'Classic Ice-Cold Cola', price: 2.49, tag: '20oz Fountain' },
+        { id: 'd3', name: 'Fresh Mint Lime Cooler', price: 3.49, tag: 'Zesty & Chill' }
+      ]
+    };
+
+    /* ==========================================================================
+       2. APPLICATION STATE
+       ========================================================================== */
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let cart = []; // { id, name, price, qty, image, note }
+    let promoApplied = false;
+    let selectedCombo = {
+      main: COMBO_OPTIONS.mains[0],
+      side: COMBO_OPTIONS.sides[0],
+      drink: COMBO_OPTIONS.drinks[0]
+    };
+
+    /* ==========================================================================
+       3. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER SYNCHRONIZATION
+       ========================================================================== */
+    let lenis;
+    function initSmoothScrollAndAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Initialize Lenis
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5
+      });
+
+      // Synchronize Lenis scroll with ScrollTrigger
+      lenis.on('scroll', ScrollTrigger.update);
+
+      // Tie Lenis RAF to GSAP ticker for zero-jitter performance
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      // Smooth anchor navigation via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const targetId = anchor.getAttribute('href');
+          if (targetId && targetId.length > 1) {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              lenis.scrollTo(targetEl, { offset: -75 });
+            }
+          }
+        });
+      });
+
+      // Hero Entrance Stagger
+      gsap.from('.hero-stagger', {
+        y: 35,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+
+      // Hero Centerpiece Floating Parallax
+      gsap.to('#hero-visual', {
+        y: -12,
+        duration: 2.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      // Deal Banner Scroll Reveal
+      gsap.from('.deal-reveal', {
+        scrollTrigger: {
+          trigger: '#deals',
+          start: 'top 82%'
+        },
+        y: 45,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out'
+      });
+    }
+
+    /* ==========================================================================
+       4. MENU RENDERING, FILTERING & LIVE SEARCH
+       ========================================================================== */
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const emptyState = document.getElementById('menu-empty');
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="menu-card group bg-white rounded-3xl overflow-hidden border border-black/8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <!-- Image Container -->
+              <div class="relative h-56 overflow-hidden bg-charcoal">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/600x400/18181D/FFB703?text=${encodeURIComponent(item.name)}'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-md ${item.badgeColor}">
+                  ${item.badge}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md text-white text-xs font-bold">
+                  ⏱ ${item.prepTime} • ${item.calories}
+                </span>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 pb-4">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">${item.category}</span>
+                  <span class="font-display text-2xl text-obsidian">$${item.price.toFixed(2)}</span>
+                </div>
+                <h3 class="font-bold text-xl text-obsidian group-hover:text-crimson transition-colors mb-2">
+                  ${item.name}
+                </h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <div class="px-6 pb-6 pt-2">
+              <button
+                onclick="addToCartById(${item.id})"
+                class="w-full py-3.5 px-5 rounded-2xl bg-obsidian hover:bg-crimson text-white font-extrabold text-sm transition-all active:scale-95 flex items-center justify-center gap-2 shadow-sm"
+              >
+                <svg class="w-4 h-4 text-cheddar group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Add to Cart • $${item.price.toFixed(2)}</span>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      // Animate rendered cards subtly with GSAP
+      gsap.fromTo(
+        '.menu-card',
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+      );
+    }
+
+    function setupMenuFilters() {
+      const tabButtons = document.querySelectorAll('.category-btn');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach((b) => {
+            b.classList.remove('active', 'bg-obsidian', 'text-white', 'shadow-md');
+            b.classList.add('bg-white', 'text-obsidian', 'border', 'border-black/10');
+          });
+          btn.classList.add('active', 'bg-obsidian', 'text-white', 'shadow-md');
+          btn.classList.remove('bg-white', 'text-obsidian', 'border', 'border-black/10');
+
+          activeCategory = btn.dataset.category;
+          renderMenu();
+        });
+      });
+
+      const searchInput = document.getElementById('menu-search');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderMenu();
+      });
+    }
+
+    window.resetMenuFilters = function () {
+      activeCategory = 'All';
+      searchQuery = '';
+      document.getElementById('menu-search').value = '';
+      const tabButtons = document.querySelectorAll('.category-btn');
+      tabButtons.forEach((b, idx) => {
+        if (idx === 0) {
+          b.classList.add('active', 'bg-obsidian', 'text-white', 'shadow-md');
+          b.classList.remove('bg-white', 'text-obsidian', 'border', 'border-black/10');
+        } else {
+          b.classList.remove('active', 'bg-obsidian', 'text-white', 'shadow-md');
+          b.classList.add('bg-white', 'text-obsidian', 'border', 'border-black/10');
+        }
+      });
+      renderMenu();
+    };
+
+    /* ==========================================================================
+       5. "BUILD YOUR COMBO" INTERACTIVE CUSTOMIZER
+       ========================================================================== */
+    function renderComboBuilder() {
+      const renderGroup = (containerId, items, type) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = items
+          .map((item) => {
+            const isSelected = selectedCombo[type].id === item.id;
+            return `
+              <button
+                type="button"
+                onclick="selectComboOption('${type}', '${item.id}')"
+                class="text-left p-4 rounded-2xl border-2 transition-all flex flex-col justify-between ${
+                  isSelected
+                    ? 'bg-crimson/15 border-cheddar shadow-goldGlow'
+                    : 'bg-obsidian/70 border-white/10 hover:border-white/25'
+                }"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider ${
+                    isSelected ? 'text-cheddar' : 'text-gray-400'
+                  }">${item.tag}</span>
+                  <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs ${
+                    isSelected ? 'bg-cheddar text-obsidian font-extrabold' : 'border border-white/25'
+                  }">${isSelected ? '✓' : ''}</span>
+                </div>
+                <p class="font-bold text-white text-sm sm:text-base leading-snug mb-1">${item.name}</p>
+                <p class="text-xs font-extrabold text-gray-300">$${item.price.toFixed(2)}</p>
+              </button>
+            `;
+          })
+          .join('');
+      };
+
+      renderGroup('combo-mains', COMBO_OPTIONS.mains, 'main');
+      renderGroup('combo-sides', COMBO_OPTIONS.sides, 'side');
+      renderGroup('combo-drinks', COMBO_OPTIONS.drinks, 'drink');
+
+      updateComboSummary();
+    }
+
+    window.selectComboOption = function (type, id) {
+      const map = { main: 'mains', side: 'sides', drink: 'drinks' };
+      const found = COMBO_OPTIONS[map[type]].find((i) => i.id === id);
+      if (found) {
+        selectedCombo[type] = found;
+        renderComboBuilder();
+      }
+    };
+
+    function updateComboSummary() {
+      const { main, side, drink } = selectedCombo;
+      const rawTotal = main.price + side.price + drink.price;
+      const discount = rawTotal * 0.18;
+      const finalPrice = rawTotal - discount;
+
+      document.getElementById('summary-main-name').textContent = main.name;
+      document.getElementById('summary-main-price').textContent = `$${main.price.toFixed(2)}`;
+
+      document.getElementById('summary-side-name').textContent = side.name;
+      document.getElementById('summary-side-price').textContent = `$${side.price.toFixed(2)}`;
+
+      document.getElementById('summary-drink-name').textContent = drink.name;
+      document.getElementById('summary-drink-price').textContent = `$${drink.price.toFixed(2)}`;
+
+      document.getElementById('combo-original-total').textContent = `$${rawTotal.toFixed(2)}`;
+      document.getElementById('combo-savings').textContent = `-$${discount.toFixed(2)}`;
+      document.getElementById('combo-final-price').textContent = `$${finalPrice.toFixed(2)}`;
+    }
+
+    document.getElementById('add-custom-combo-btn').addEventListener('click', () => {
+      const { main, side, drink } = selectedCombo;
+      const rawTotal = main.price + side.price + drink.price;
+      const finalPrice = Number((rawTotal * 0.82).toFixed(2));
+      const comboId = `combo-${main.id}-${side.id}-${drink.id}`;
+
+      addItemToCart({
+        id: comboId,
+        name: `Custom Combo: ${main.name}`,
+        price: finalPrice,
+        image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80",
+        note: `${side.name} + ${drink.name}`
+      });
+    });
+
+    /* ==========================================================================
+       6. SHOPPING CART DRAWER, PROMO CODES & CHECKOUT MODAL
+       ========================================================================== */
+    window.addToCartById = function (id) {
+      const product = MENU_ITEMS.find((p) => p.id === id);
+      if (!product) return;
+      addItemToCart({
+        id: String(product.id),
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        note: product.category
+      });
+    };
+
+    window.addDealBundleToCart = function () {
+      addItemToCart({
+        id: 'midnight-feast-deal',
+        name: 'Midnight Feast Mega Box',
+        price: 24.99,
+        image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80",
+        note: '2 Smash Burgers + 6 Tenders + Large Fries + 2 Drinks'
+      });
+    };
+
+    function addItemToCart(item) {
+      const existing = cart.find((c) => c.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      renderCart();
+      showToast(`🔥 ${item.name} added to your order!`);
+
+      // Pop animation on header cart badge
+      gsap.fromTo('#cart-badge', { scale: 1.45 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' });
+    }
+
+    window.updateCartQty = function (id, delta) {
+      const index = cart.findIndex((c) => c.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    window.removeCartItem = function (id) {
+      cart = cart.filter((c) => c.id !== id);
+      renderCart();
+    };
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      document.getElementById('cart-badge').textContent = totalQty;
+      document.getElementById('drawer-count-pill').textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (cart.length === 0) {
+        checkoutBtn.disabled = true;
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-3xl mb-4">🍔</div>
+            <h4 class="font-display text-2xl text-white mb-1">YOUR CART IS EMPTY</h4>
+            <p class="text-gray-400 text-sm max-w-xs mb-6">Add some flame-grilled burgers or build your custom combo to get started.</p>
+            <button onclick="closeCartDrawer()" class="px-6 py-3 rounded-xl bg-crimson text-white font-bold text-sm">
+              Browse Menu
+            </button>
+          </div>
+        `;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = cart
+          .map(
+            (item) => `
+            <div class="flex gap-3.5 bg-obsidian/90 p-3.5 rounded-2xl border border-white/10">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                onerror="this.src='https://placehold.co/150x150/18181D/FFB703?text=BITE'"
+                class="w-20 h-20 rounded-xl object-cover shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-bold text-sm text-white truncate">${item.name}</h4>
+                  <button onclick="removeCartItem('${item.id}')" aria-label="Remove item" class="text-gray-500 hover:text-crimson text-xs font-bold">
+                    ✕
+                  </button>
+                </div>
+                <p class="text-[11px] text-gray-400 truncate mt-0.5">${item.note || ''}</p>
+                <div class="flex items-center justify-between mt-3">
+                  <span class="font-extrabold text-cheddar text-sm">$${(item.price * item.qty).toFixed(2)}</span>
+                  <div class="flex items-center gap-2 bg-charcoal rounded-xl px-2 py-1 border border-white/10">
+                    <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg hover:bg-white/10 font-bold text-sm">-</button>
+                    <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+                    <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg hover:bg-white/10 font-bold text-sm">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Calculate Totals
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = promoApplied ? subtotal * 0.2 : 0;
+      const taxable = Math.max(0, subtotal - discount);
+      const tax = taxable * 0.08;
+      const grandTotal = taxable + tax;
+
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cart-tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('cart-total').textContent = `$${grandTotal.toFixed(2)}`;
+
+      const discountRow = document.getElementById('discount-row');
+      if (promoApplied && subtotal > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('cart-discount').textContent = `-$${discount.toFixed(2)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+    }
+
+    // Drawer Open / Close Controls
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+
+    window.openCartDrawer = function () {
+      cartOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartOverlay.classList.remove('opacity-0');
+        cartDrawer.classList.remove('translate-x-full');
+      });
+      if (lenis) lenis.stop();
+    };
+
+    window.closeCartDrawer = function () {
+      cartOverlay.classList.add('opacity-0');
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        cartOverlay.classList.add('hidden');
+      }, 300);
+      if (lenis) lenis.start();
+    };
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+    cartOverlay.addEventListener('click', closeCartDrawer);
+
+    // Promo Code Application
+    document.getElementById('apply-promo-btn').addEventListener('click', () => {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const feedback = document.getElementById('promo-feedback');
+      feedback.classList.remove('hidden');
+
+      if (code === 'BLAZE20') {
+        promoApplied = true;
+        feedback.textContent = '✓ Code BLAZE20 applied! 20% off your subtotal.';
+        feedback.className = 'text-xs mt-1.5 text-emerald-400 font-bold';
+        renderCart();
+      } else {
+        promoApplied = false;
+        feedback.textContent = 'Invalid promo code. Try BLAZE20 for 20% off!';
+        feedback.className = 'text-xs mt-1.5 text-crimson font-bold';
+        renderCart();
+      }
+    });
+
+    // Checkout Modal Flow
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      const totalText = document.getElementById('cart-total').textContent;
+      const randomOrderNum = `#BB-${Math.floor(10000 + Math.random() * 90000)}`;
+
+      document.getElementById('order-tracking-id').textContent = randomOrderNum;
+      document.getElementById('order-paid-amount').textContent = totalText;
+
+      closeCartDrawer();
+
+      const modal = document.getElementById('checkout-modal');
+      const card = document.getElementById('checkout-modal-card');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        card.classList.remove('scale-95');
+        card.classList.add('scale-100');
+      });
+
+      // Reset cart after successful order
+      cart = [];
+      promoApplied = false;
+      document.getElementById('promo-input').value = '';
+      document.getElementById('promo-feedback').classList.add('hidden');
+      renderCart();
+    });
+
+    window.closeCheckoutModal = function () {
+      const modal = document.getElementById('checkout-modal');
+      const card = document.getElementById('checkout-modal-card');
+      card.classList.remove('scale-100');
+      card.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 200);
+    };
+
+    /* ==========================================================================
+       7. LIVE COUNTDOWN TIMER, CLIPBOARD COPY, MOBILE NAV & TOASTS
+       ========================================================================== */
+    function startCountdownTimer() {
+      // 4 hours, 38 mins, 52 secs in seconds
+      let remainingSeconds = 4 * 3600 + 38 * 60 + 52;
+
+      const updateDisplay = () => {
+        const hrs = Math.floor(remainingSeconds / 3600);
+        const mins = Math.floor((remainingSeconds % 3600) / 60);
+        const secs = remainingSeconds % 60;
+
+        document.getElementById('timer-hours').textContent = String(hrs).padStart(2, '0');
+        document.getElementById('timer-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('timer-secs').textContent = String(secs).padStart(2, '0');
+
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+        } else {
+          remainingSeconds = 4 * 3600;
+        }
+      };
+
+      updateDisplay();
+      setInterval(updateDisplay, 1000);
+    }
+
+    // Safe Clipboard Copy using execCommand fallback for iframe compatibility
+    window.copyPromoCode = function (code) {
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`📋 Promo code "${code}" copied! Apply it in your cart.`);
+      } catch (err) {
+        showToast(`Use promo code: ${code}`);
+      }
+      document.body.removeChild(tempInput);
+    };
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    /* ==========================================================================
+       8. INITIALIZE ON WINDOW LOAD
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      setupMenuFilters();
+      renderComboBuilder();
+      renderCart();
+      startCountdownTimer();
+      initSmoothScrollAndAnimations();
+    });
+  </script>
+</body>
+</html>
